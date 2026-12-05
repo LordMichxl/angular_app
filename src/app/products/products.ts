@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Product } from '../services/product';
 
 @Component({
   selector: 'app-products',
@@ -8,21 +9,20 @@ import { Component, OnInit } from '@angular/core';
   standalone: true,
 })
 export class Products implements OnInit {
-  products :any;
-  constructor() {}
+  products: any;
+  constructor(private productService: Product) {}
   ngOnInit() {
-    this.products = [
-      { id: 1, name: 'Computer', price: 2300, selected: true },
-      { id: 2, name: 'Printer', price: 1200, selected: false },
-      { id: 3, name: 'Smart Phone', price: 1100, selected: true },
-    ];
+    this.getAllProducts();
+  }
+
+  getAllProducts() : void {
+    this.products = this.productService.getAllProducts();
   }
 
   protected handleDelete(product: any) {
     let v = confirm('êtes vous sure de vouloir supprimer?');
-    if(v==true){
-      this.products = this.products.filter((p: any): boolean => p.id != product.id);
-
-    }
+    if (v == true) {
+      this.productService.deleteProduct(product);
+      this.getAllProducts();    }
   }
 }
